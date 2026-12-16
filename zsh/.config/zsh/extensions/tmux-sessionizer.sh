@@ -3,7 +3,7 @@
 if [[ $# -eq 1 ]]; then
     selected=$1
 else
-    selected=$(find ~/Dev/ump/savings-accounts ~/Dev/mtsbank ~/Dev/ump/debit-cards -mindepth 1 -maxdepth 1 -type d | fzf)
+    selected=$(find ~/Dev/mtsbank ~/Dev/mtsbank/cd-debit-cards ~/Dev/ump/savings-accounts ~/Dev/ump/debit-cards -mindepth 1 -maxdepth 1 -type d | fzf)
 fi
 
 if [[ -z $selected ]]; then
