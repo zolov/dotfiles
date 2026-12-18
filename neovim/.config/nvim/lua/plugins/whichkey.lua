@@ -81,7 +81,6 @@ return {
 
 			-- Projects and Sessions
             { "<leader>p", group = "Projects and Sessions", nowait = true, remap = false },
-            { "<leader>po", ":Telescope projects<CR>", silent = true, nowait = true, remap = false },
             { "<leader>ps", ":SessionSave<CR>", desc = "[S]ave session", nowait = true, remap = false },
             { "<leader>pl", ":SessionLoad<CR>", desc = "[L]oad session", nowait = true, remap = false },
             { "<leader>pr", ":SessionLoadLast<CR>", desc = "[R]estore last session", nowait = true, remap = false },
