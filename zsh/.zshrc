@@ -95,4 +95,9 @@ complete -o nospace -C /opt/homebrew/bin/tofu tofu
 
 . "$HOME/.atuin/bin/env"
 
+
+if [[ -n "$REX_BIN_DIR" ]]; then
+    export PATH="$REX_BIN_DIR:$PATH"
+fi
+
 eval "$(atuin init zsh)"

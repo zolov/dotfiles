@@ -1,3 +1,9 @@
+customCommands:
+  - key: '<c-f>'
+    context: 'commits'
+    command: "git show {{.SelectedLocalCommit.Sha}}"
+    description: "Show selected commit"
+    output: terminal
 notARepository: skip
 git:
   disableForcePushing: false

@@ -108,6 +108,25 @@ function copy {
   cat $1 | pbcopy
 }
 
+function sharefile() {
+    if [[ $# -ne 1 ]]; then
+        echo "Usage: sharefile <file>" >&2
+        return 2
+    fi
+
+    local file="$1"
+    local share_dir="$HOME/Dropbox/share"
+
+    if [[ ! -f "$file" ]]; then
+        echo "File not found: $file" >&2
+        return 1
+    fi
+
+    mkdir -p "$share_dir" || return 1
+    command cp "$file" "$share_dir/" || return 1
+    echo "Copied to $share_dir/${file:t}"
+}
+
 function displayFZFFiles {
     echo $(fzf --preview 'bat --paging=never --color=always --style=header,grid --line-range :400 {}')
 }
