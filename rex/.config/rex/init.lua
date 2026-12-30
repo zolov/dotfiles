@@ -40,7 +40,8 @@ rex.bind("ctrl+a>right", "pane.focus.right")
 rex.bind("ctrl+a>up", "pane.focus.up")
 rex.bind("ctrl+a>down", "pane.focus.down")
 
-rex.bind("ctrl+a>p", "pane.new_floating")
+rex.bind("ctrl+a>f", "pane.new_floating")
+rex.bind("ctrl+a>space", "client.palette.toggle")
 
 rex.action{
   name = "session_goto_index",
