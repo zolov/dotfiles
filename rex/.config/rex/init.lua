@@ -30,3 +30,45 @@ rex.bind("ctrl+a>x", "pane.close")
 rex.bind("ctrl+a>shift+s", "pane.move", { direction = "down" })
 rex.bind("ctrl+a>g", "client.tab.new")
 rex.bind("ctrl+a>ctrl+t", "client.tab.new")
+
+for index = 1, 9 do
+  rex.bind("ctrl+a>" .. index, "client.tab.goto", { index = index })
+end
+
+rex.bind("ctrl+a>left", "pane.focus.left")
+rex.bind("ctrl+a>right", "pane.focus.right")
+rex.bind("ctrl+a>up", "pane.focus.up")
+rex.bind("ctrl+a>down", "pane.focus.down")
+
+rex.bind("ctrl+a>p", "pane.new_floating")
+
+rex.action{
+  name = "session_goto_index",
+  title = "Go to Session by Number",
+  args = { index = "integer" },
+  run = function(ctx, args)
+    local result, err = rex.call("session.list")
+    if result == nil then error(err, 0) end
+
+    local session = result.sessions and result.sessions[args.index]
+    if session == nil then
+      error("No session at position " .. args.index, 0)
+    end
+
+    rex.client.queue("session.select", { session_id = session.session_id })
+  end,
+}
+
+for index = 1, 9 do
+  rex.bind("cmd+" .. index, "session_goto_index", { index = index })
+end
+
+require("rex-sessionizer").setup{
+  work_dirs = {
+    "~/Dev/mtsbank",
+    "~/Dev/mtsbank/cd-debit-cards",
+    "~/Dev/ump/savings-accounts",
+    "~/Dev/ump/debit-cards",
+  },
+}
+rex.bind("ctrl+a>o", "sessionizer")

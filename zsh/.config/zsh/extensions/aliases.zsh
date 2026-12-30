@@ -43,7 +43,6 @@ alias pip="pip3"
 alias config="/usr/bin/git --git-dir=$HOME/dotfiles --work-tree=$HOME"
 alias obsi="open -a obsidian"
 alias mv="mv -iv"
-alias cp="cp -riv"
 alias mkdir="mkdir -vp"
 alias bathelp="bat --plain --language=help"
 alias lg="lazygit"
@@ -91,6 +90,17 @@ function myip()
     echo ""
     echo "WAN IP: $extIp"
 
+}
+
+function vpn() {
+    local connection
+    connection=$(scutil --nc list | grep 'Connected' | sed -E 's/.*"(.*)".*/\1/')
+
+    if [[ -n "$connection" ]]; then
+        printf 'VPN: On (%s)\n' "$connection"
+    else
+        printf 'VPN: Off\n'
+    fi
 }
 
 function take {
